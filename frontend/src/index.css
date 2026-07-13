@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0b0f19;
+  --color-dark-card: #131c31;
+  --color-dark-border: #222f4c;
+  --color-dark-text: #f3f4f6;
+  --color-dark-muted: #9ca3af;
+
+  --color-neon-purple: #a855f7;
+  --color-neon-teal: #06b6d4;
+  --color-neon-pink: #ec4899;
+  --color-neon-green: #10b981;
+
+  --shadow-glow-purple: 0 0 15px rgba(168, 85, 247, 0.4);
+  --shadow-glow-teal: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-dark-text antialiased;
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  }
+}
+
+/* Custom Webkit scrollbar for sleek dark mode aesthetics */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222f4c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
+
+/* Glassmorphism class helper */
+.glass {
+  background: rgba(19, 28, 49, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 47, 76, 0.4);
+}
+
+.glass-glowing-purple {
+  background: rgba(19, 28, 49, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+}
+
+.glass-glowing-teal {
+  background: rgba(19, 28, 49, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+}
+
+/* Glowing text effects */
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.text-glow-teal {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Keyframe animations for cyber glow pulsing */
+@keyframes pulse-glow-purple {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+    border-color: rgba(168, 85, 247, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    border-color: rgba(168, 85, 247, 0.6);
+  }
+}
+
+.animate-pulse-purple {
+  animation: pulse-glow-purple 3s infinite ease-in-out;
+}
+
+@keyframes pulse-glow-teal {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+    border-color: rgba(6, 182, 212, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+    border-color: rgba(6, 182, 212, 0.6);
+  }
+}
+
+.animate-pulse-teal {
+  animation: pulse-glow-teal 3s infinite ease-in-out;
+}
